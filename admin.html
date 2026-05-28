@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yönetim Paneli - Çay Bahçesi</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <nav class="glass">
+        <div class="nav-brand">🍃 Çay Bahçesi POS</div>
+        <div class="nav-links">
+            <a href="index.html">Kasiyer (Satış)</a>
+            <a href="customer.html">Bakiye Sorgula</a>
+            <a href="admin.html" class="active">Yönetim Paneli</a>
+        </div>
+    </nav>
+
+    <div class="container" style="display: block;">
+        <!-- Üst: Gün Sonu Özeti + Grafik -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+            <div class="glass" style="padding: 1.5rem;">
+                <h3 style="margin-bottom: 1rem;">📊 Gün Sonu Rakamları</h3>
+                <div class="dashboard-grid">
+                    <div class="stat-card" style="background: rgba(255,255,255,0.05); border-radius: 8px;">
+                        <span class="title">Toplam Satış (Ciro)</span>
+                        <span class="value" id="total-sales">0 ₺</span>
+                    </div>
+                    <div class="stat-card" style="background: rgba(255,255,255,0.05); border-radius: 8px;">
+                        <span class="title">Toplam Yüklenen Bakiye</span>
+                        <span class="value" id="total-loaded">0 ₺</span>
+                    </div>
+                    <div class="stat-card" style="background: rgba(255,255,255,0.05); border-radius: 8px;">
+                        <span class="title">Satılan Ürün Adedi</span>
+                        <span class="value" id="total-items">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="glass" style="padding: 1.5rem;">
+                <h3 style="margin-bottom: 1rem;">🍕 En Çok Satılan Ürünler</h3>
+                <div class="chart-container"><canvas id="productsChart"></canvas></div>
+            </div>
+        </div>
+
+        <!-- Orta: Bakiye + Ürün Yönetimi -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+            <div class="glass" style="padding: 1.5rem;">
+                <h3 style="margin-bottom: 1rem;">💰 Bakiye Ekle / Çıkar</h3>
+                <div class="input-group" style="margin-bottom: 1rem;">
+                    <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary)">Kart Numarası</label>
+                    <input type="text" id="load-card-input" placeholder="Örn: 1111">
+                </div>
+                <div class="input-group" style="margin-bottom: 1rem;">
+                    <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary)">Müşteri Adı Soyadı (Yeni kart için)</label>
+                    <input type="text" id="load-name-input" placeholder="Örn: Ahmet Yılmaz">
+                </div>
+                <div class="input-group" style="margin-bottom: 1.5rem;">
+                    <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary)">İşlem Tutarı (₺)</label>
+                    <input type="number" id="load-amount-input" placeholder="Örn: 100">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <button class="btn btn-primary" onclick="handleBalance('load')">Bakiye Yükle</button>
+                    <button class="btn btn-danger" onclick="handleBalance('deduct')" style="margin-top: 0;">Bakiye Çıkar</button>
+                </div>
+            </div>
+            <div class="glass" style="padding: 1.5rem;">
+                <h3 style="margin-bottom: 1rem;">📦 Ürün Yönetimi</h3>
+                <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0.5rem; margin-bottom: 1rem;">
+                    <input type="text" id="new-product-name" placeholder="Ürün Adı">
+                    <input type="number" id="new-product-price" placeholder="Fiyat">
+                    <input type="text" id="new-product-icon" placeholder="İkon (☕)">
+                </div>
+                <button class="btn btn-primary" style="margin-bottom: 1rem;" onclick="addNewProduct()">Yeni Ürün Ekle</button>
+                <div style="max-height: 200px; overflow-y: auto; background: rgba(0,0,0,0.2); border-radius: 8px; padding: 0.5rem;">
+                    <table style="margin-top: 0;"><tbody id="admin-products-list"></tbody></table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alt: Loglar -->
+        <div class="glass" style="padding: 1.5rem; overflow-x: auto;">
+            <h3 style="margin-bottom: 1rem;">📜 İşlem Kayıtları (Loglar) ve İade Yönetimi</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tarih / Saat</th>
+                        <th>Kart No</th>
+                        <th>Müşteri Adı</th>
+                        <th>İşlem Türü</th>
+                        <th>Tutar</th>
+                        <th>Detay</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody id="logs-table-body"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

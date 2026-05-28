@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Müşteri Sorgulama - Çay Bahçesi</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <nav class="glass">
+        <div class="nav-brand">🍃 Çay Bahçesi POS</div>
+        <div class="nav-links">
+            <a href="index.html">Kasiyer (Satış)</a>
+            <a href="customer.html" class="active">Bakiye Sorgula</a>
+            <a href="admin.html">Yönetim Paneli</a>
+        </div>
+    </nav>
+
+    <div class="container" style="display: block;">
+        <div class="glass centered-card">
+            <h2>💳 Bakiye Sorgulama</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem; margin-top: 0.5rem;">Lütfen kart numaranızı giriniz.</p>
+            <div class="input-group" style="margin-bottom: 1rem;">
+                <input type="text" id="query-card-input" placeholder="Kart Numarası (Örn: 1111)" style="text-align: center; font-size: 1.5rem; letter-spacing: 2px;">
+            </div>
+            <button class="btn btn-primary" onclick="queryBalance()">Sorgula</button>
+
+            <div id="result-area" style="display: none; margin-top: 2rem; border-top: 1px solid var(--panel-border); padding-top: 2rem;">
+                <h3 id="customer-welcome" style="color: var(--accent); margin-bottom: 0.5rem;">Hoş Geldin!</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; margin-bottom: 1.5rem;">
+                    <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid var(--success); padding: 1rem; border-radius: 8px;">
+                        <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">Güncel Bakiye</p>
+                        <div class="balance-display" id="balance-display" style="margin: 0;">0 ₺</div>
+                    </div>
+                    <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid var(--accent); padding: 1rem; border-radius: 8px;">
+                        <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">Sadakat Puanı</p>
+                        <div class="balance-display" id="points-display" style="margin: 0; color: var(--accent);">0 Puan</div>
+                    </div>
+                </div>
+                <div style="text-align: left; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px;">
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-secondary);">Son İşlem:</h4>
+                    <div id="last-transaction">Henüz işlem yok.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="customer.js"></script>
+</body>
+</html>

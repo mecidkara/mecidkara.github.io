@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasa - Çay Bahçesi Ödeme Sistemi</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <nav class="glass">
+        <div class="nav-brand">🍃 Çay Bahçesi POS</div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Kasiyer (Satış)</a>
+            <a href="customer.html">Bakiye Sorgula</a>
+            <a href="admin.html">Yönetim Paneli</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <main class="main-content glass">
+            <h2 style="padding: 1rem 1rem 0 1rem;">Hızlı Satış</h2>
+            <div class="products-grid" id="products-grid"></div>
+        </main>
+
+        <aside class="cart-panel glass">
+            <div class="cart-header">🛒 Sepet</div>
+            <div class="cart-items" id="cart-items">
+                <div class="empty-cart">Sepet boş, ürün seçiniz.</div>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Toplam:</span>
+                    <span id="cart-total-price">0 ₺</span>
+                </div>
+                <div class="payment-section">
+                    <div class="input-group">
+                        <input type="text" id="card-input" placeholder="Kart Numarası (Örn: 1111)" autocomplete="off">
+                    </div>
+                    <div class="input-group" style="display: flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.05); padding: 0.75rem; border-radius: 8px;">
+                        <input type="checkbox" id="use-points-checkbox" style="width: auto; padding: 0;">
+                        <label for="use-points-checkbox" style="cursor: pointer; color: var(--accent); font-weight: 500;">
+                            Sadakat Puanlarını Kullan
+                        </label>
+                    </div>
+                    <button class="btn btn-primary" onclick="processPayment()">Ödemeyi Tamamla</button>
+                    <button class="btn btn-danger" onclick="clearCart()">Sepeti Temizle</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
